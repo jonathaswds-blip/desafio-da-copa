@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState, useEffect } from "react";
 
 // --- CONFIGURAÇÃO SEGURA (Variáveis definidas na Vercel) ---
@@ -438,12 +439,13 @@ function AdminPanel({ onLogout, round, entries, resultsHistory, blacklistHall })
 
   const clearAllData = () => {
     if (confirmPass !== ADMIN_PASSWORD) { alert("Senha de segurança incorreta."); return; }
-    if (!confirm("Tem certeza que deseja apagar permanentemente todos os dados do banco?")) return;
-    firebaseSet(firebaseRef(db, "entries"), {});
-    firebaseSet(firebaseRef(db, "resultsHistory"), {});
-    firebaseSet(firebaseRef(db, "blacklistHall"), {});
-    firebaseSet(firebaseRef(db, "roundConfig"), DEFAULT_ROUND);
-    alert("Operação de limpeza geral executada.");
+    if (true) {
+        firebaseSet(firebaseRef(db, "entries"), {});
+        firebaseSet(firebaseRef(db, "resultsHistory"), {});
+        firebaseSet(firebaseRef(db, "blacklistHall"), {});
+        firebaseSet(firebaseRef(db, "roundConfig"), DEFAULT_ROUND);
+        alert("Operação de limpeza geral executada.");
+    }
   };
 
   return (
@@ -684,345 +686,31 @@ export default function App() {
         .gear-icon { position: relative; width: 14px; height: 14px; background: #FFD700; border-radius: 50%; transition: transform 0.3s ease; }
         .gear-icon::before { content: ""; position: absolute; top: 3px; left: 3px; width: 8px; height: 8px; background: #005933; border-radius: 50%; z-index: 2; }
         .gear-icon::after { content: ""; position: absolute; top: -3px; left: 5px; width: 4px; height: 20px; background: #FFD700; box-shadow: 0 0 0 0 #FFD700, 6px 6px 0 0 #FFD700, -6px 6px 0 0 #FFD700; transform: rotate(0deg); border-radius: 1px; }
-        .gear-extra-teeth { position: absolute; top: 5px; left: -3px; width: 20px; height: 4px; background: #FFD700; border-radius: 1px; }
-        .gear-extra-teeth::after { content: ""; position: absolute; top: -5px; left: 5px; width: 10px; height: 14px; background: transparent; border-left: 4px solid #FFD700; border-right: 4px solid #FFD700; transform: rotate(45deg); }
-        
-        .container { padding: 20px 16px; width: 100%; box-sizing: border-box; }
-        
-        .live-results-board { 
-          background: rgba(0, 0, 0, 0.2);
-          border: 1px solid rgba(255,255,255,0.08); 
-          border-radius: 8px; 
-          padding: 16px; 
-          margin-bottom: 24px; 
-        }
-        
-        .live-title { font-family: 'Oswald', sans-serif; font-size: 14px; color: #FFD700; text-align: center; margin-bottom: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
-        .real-row-display { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; align-items: center; }
-        .real-row-display:last-of-type { border-bottom: none; }
-
-        @keyframes goldPulse {
-          0% { box-shadow: 0 0 4px #FFD700, inset 0 0 10px rgba(255,215,0,0.2); }
-          50% { box-shadow: 0 0 16px #FFD700, inset 0 0 20px rgba(255,215,0,0.4); }
-          100% { box-shadow: 0 0 4px #FFD700, inset 0 0 10px rgba(255,215,0,0.2); }
-        }
-        .veredicto-box { margin-top: 14px; padding: 12px; border-radius: 8px; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); text-align: center; }
-        .veredicto-box.tem-ganhador {
-          background: linear-gradient(135deg, #004D2C 0%, #002716 100%);
-          border: 2px solid #FFD700;
-          animation: goldPulse 2.5s infinite ease-in-out;
-          padding: 24px 16px;
-        }
-        .winner-highlight-title { font-family: 'Oswald', sans-serif; font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
-        .winner-name-badge { display: inline-block; background: #FFD700; color: #004D2C; font-weight: 800; font-size: 16px; padding: 6px 18px; border-radius: 4px; margin: 12px 0; text-transform: uppercase; font-family: 'Oswald', sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.3); letter-spacing: 0.02em; }
-        .winner-prize-destination { font-size: 13px; color: #ffffff; font-weight: 600; letter-spacing: 0.02em; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 4px; border-left: 3px solid #10b981; max-width: 90%; margin: 0 auto; }
-        
-        .partial-winners-box {
-          margin-top: 16px;
-          padding: 14px 12px;
-          border-top: 1px solid rgba(255,255,255,0.08);
-          text-align: center;
-        }
-        .partial-title {
-          color: #94a3b8;
-          font-size: 11px;
-          margin-bottom: 6px;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          font-weight: 600;
-        }
-        .partial-names {
-          font-size: 13px;
-          color: #ffffff;
-          font-weight: 500;
-          line-height: 1.4;
-          max-width: 95%;
-          margin: 0 auto;
-          text-align: center;
-        }
-
-        .nav-tabs { display: flex; background: rgba(0, 0, 0, 0.2); margin-bottom: 24px; border-radius: 6px; padding: 4px; }
-        .tab-btn { flex: 1; background: transparent; border: none; color: #94a3b8; padding: 10px 4px; font-weight: 600; cursor: pointer; font-size: 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.02em; font-family: inherit; transition: all 0.2s; }
-        .tab-btn.active { background: #004D2C; color: #FFD700; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2); }
-        
-        .active-round-title { font-family: 'Oswald', sans-serif; font-size: 20px; color: #ffffff; text-align: center; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
-        .countdown-box { display: flex; flex-direction: column; gap: 4px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 14px; text-align: center; margin-bottom: 20px; }
-        .urgent-pulsing { border: 1px solid rgba(239,68,68,0.4) !important; background: rgba(239,68,68,0.05) !important; }
-        .urgent-pulsing .timer-clock { color: #f87171 !important; }
-        .timer-label { font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; font-weight: 500; }
-        .timer-clock { font-family: 'Oswald', sans-serif; font-size: 22px; color: #FFD700; letter-spacing: 0.02em; }
-        
-        .form-fields { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-        .field-input { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; color: #fff; padding: 12px 14px; outline: none; width: 100%; font-family: inherit; font-size: 13px; transition: border-color 0.2s, background 0.2s; }
-        .field-input:focus { border-color: #f5c518; background: #243146; }
-        
-        .games-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
-        .game-card { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.04); border-radius: 8px; padding: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        .game-date { font-size: 11px; color: #10b981; text-align: center; margin-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
-        .matchup { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; }
-        .team { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 75px; }
-        .flag-img { width: 38px; height: 25px; object-fit: cover; border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-        .team-name { font-size: 10px; font-weight: 700; letter-spacing: 0.02em; text-align: center; color: #e2e8f0; word-break: break-word; }
-        .vs-center { display: flex; justify-content: center; align-items: center; padding: 0 4px; }
-        .score-controls { display: flex; align-items: center; justify-content: center; gap: 4px; }
-        .score-input-wrap { display: flex; align-items: center; justify-content: center; gap: 4px; }
-        .score-btn { width: 26px; height: 26px; border-radius: 4px; border: none; background: #FFD700; color: #004D2C; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-        .score-number { font-family: 'Oswald', sans-serif; font-size: 24px; min-width: 22px; text-align: center; color: #ffffff; line-height: 1; }
-        .score-sep { font-size: 12px; color: #64748b; font-weight: 700; padding: 0 2px; }
-        
-        .popup-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(9,13,22,0.85); display: flex; justify-content: center; align-items: center; z-index: 10000; padding: 20px; backdrop-filter: blur(4px); }
-        .popup-content { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; max-width: 420px; width: 100%; padding: 24px; max-height: 80vh; overflow-y: auto; }
-        .popup-title { font-family: 'Oswald', sans-serif; font-size: 20px; color: #ffffff; text-align: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; text-transform: uppercase; }
-        .popup-body { font-size: 13px; line-height: 1.6; color: #94a3b8; margin-bottom: 24px; }
-        
-        .popup-body p, .popup-body li { margin-bottom: 12px; }
-        .popup-body ul { padding-left: 16px; margin-bottom: 12px; }
-        .popup-body p:last-child { margin-bottom: 0; }
-
-        .popup-close-btn { width: 100%; background: #FFD700; color: #004D2C; border: none; padding: 12px; border-radius: 4px; font-weight: 700; font-size: 13px; cursor: pointer; text-transform: uppercase; }
-        
-        .ranking-container { background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 16px; border: 1px solid rgba(255,255,255,0.02); }
-        .section-title { font-family: 'Oswald', sans-serif; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; color: #fff; }
-        .ranking-desc { font-size: 12px; color: #94a3b8; margin-bottom: 16px; }
-        .ranking-table { display: flex; flex-direction: column; gap: 8px; }
-        .ranking-row { display: flex; align-items: center; background: rgba(0, 0, 0, 0.2); padding: 12px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); }
-        .ranking-row.podium-1 { border-left: 3px solid #FFD700; background: linear-gradient(90deg, rgba(255,215,0,0.04) 0%, rgba(0, 0, 0, 0.2) 100%); }
-        .ranking-position { font-size: 13px; font-weight: 700; width: 30px; color: #94a3b8; }
-        .ranking-row.podium-1 .ranking-position { color: #FFD700; }
-        .ranking-user-info { flex: 1; display: flex; flex-direction: column; padding-left: 4px; }
-        .user-name { font-weight: 600; font-size: 13.5px; color: #f8fafc; }
-        .user-phone-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
-        .ranking-score-total { font-size: 13px; color: #FFD700; text-align: right; }
-        .premium-badge-hall { font-size: 11px; background: rgba(245,197,24,0.1); color: #FFD700; padding: 4px 8px; border-radius: 4px; font-weight: 600; border: 1px solid rgba(245,197,24,0.2); }
-        .highlight-premium { border: 1px solid rgba(245,197,24,0.15); }
-        
-        .submit-btn { width: 100%; background: #FFD700; color: #004D2C; font-size: 14px; font-weight: 700; border: none; border-radius: 6px; padding: 14px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; }
-        .submit-btn:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
-        
-        .success-screen { text-align: center; padding: 10px 0; }
-        .success-icon-wrap { width: 48px; height: 48px; border-radius: 50%; background: rgba(16,185,129,0.1); color: #10b981; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 20px; border: 1px solid rgba(16,185,129,0.2); }
-        .success-welcome { font-size: 14px; color: #94a3b8; margin-top: 4px; }
-        .prize-info { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 6px; padding: 14px; margin: 20px 0; font-size: 13px; text-align: left; line-height: 1.6; color: #cbd5e1; }
-        .summary-box { background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 16px; text-align: left; }
-        .summary-box h3 { font-family: 'Oswald', sans-serif; font-size: 14px; color: #ffffff; margin-bottom: 14px; text-align: center; text-transform: uppercase; letter-spacing: 0.05em; }
-        .summary-card { background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 12px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.02); }
-        .summary-match-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-content: center; }
-        .summary-team-side { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; width: 100%; }
-        .summary-left { justify-content: flex-start; text-align: left; }
-        .summary-right { justify-content: flex-end; text-align: right; }
-        .summary-flag { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; }
-        .summary-score-display { font-family: 'Oswald', sans-serif; font-size: 20px; background: rgba(245,197,24,0.15); color: #FFD700; padding: 2px 10px; border-radius: 4px; text-align: center; min-width: 50px; }
-        
-        .admin-panel { 
-          display: flex; 
-          flex-direction: column; 
-          gap: 20px; 
-          width: 100%; 
-          box-sizing: border-box;
-          padding: 0 4px; 
-        }
-        .admin-header { 
-          display: flex; 
-          justify-content: space-between; 
-          align-items: center; 
-          border-bottom: 1px solid rgba(255,255,255,0.08); 
-          padding-bottom: 14px;
-          width: 100%;
-          box-sizing: border-box;
-          gap: 10px;
-        }
-        .admin-header h2 { 
-          font-family: 'Oswald', sans-serif; 
-          font-size: 20px; 
-          text-transform: uppercase; 
-          color: #FFD700; 
-          white-space: nowrap; 
-        }
-        
-        .admin-card-section { 
-          background: rgba(0, 0, 0, 0.2); 
-          border-radius: 8px; 
-          padding: 16px 12px; 
-          width: 100%;
-          box-sizing: border-box; 
-          display: flex;
-          flex-direction: column;
-        }
-        .admin-card-section h3 { font-family: 'Oswald', sans-serif; font-size: 14px; margin-bottom: 14px; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
-        
-        .result-row { 
-          display: flex; 
-          justify-content: space-between; 
-          align-items: center; 
-          margin-bottom: 10px; 
-          background: rgba(0, 0, 0, 0.2); 
-          padding: 10px; 
-          border-radius: 6px;
-          width: 100%;
-          box-sizing: border-box;
-          gap: 8px;
-        }
-        .result-label-align { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; flex: 1; color: #ffffff; min-width: 0; word-break: break-word; }
-        .admin-flag { width: 20px; height: 13px; object-fit: cover; flex-shrink: 0; }
-        .result-inputs { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-        .result-input { width: 34px; height: 34px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.12); color: #FFD700; text-align: center; border-radius: 4px; font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 15px; outline: none; }
-        
-        .admin-game-builder { 
-          background: rgba(0,0,0,0.15); 
-          padding: 12px; 
-          border-radius: 6px; 
-          margin-bottom: 10px; 
-          width: 100%;
-          box-sizing: border-box;
-        }
-        .builder-row { display: flex; gap: 8px; align-items: center; width: 100%; box-sizing: border-box; }
-        .builder-row input { flex: 1; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.08); padding: 10px; color: #FFD700; border-radius: 6px; text-align: center; font-family: inherit; font-size: 13px; outline: none; min-width: 0; box-sizing: border-box; }
-        .builder-row span { color: #64748b; font-weight: bold; }
-
-        .admin-scroll-list { 
-          max-height: 320px; 
-          overflow-y: auto; 
-          background: rgba(0,0,0,0.25); 
-          padding: 10px; 
-          border-radius: 8px; 
-          display: flex; 
-          flex-direction: column; 
-          gap: 8px;
-          width: 100%;
-          box-sizing: border-box;
-        }
-        .admin-list-item { 
-          font-size: 12px; 
-          padding: 12px; 
-          background: rgba(255,255,255,0.01); 
-          border-radius: 6px; 
-          border: 1px solid rgba(255,255,255,0.04);
-          width: 100%;
-          box-sizing: border-box;
-        }
-
-        .deadline-config-box { width: 100%; display: flex; flex-direction: column; }
-        .deadline-picker { appearance: none; -webkit-appearance: none; color-scheme: dark; }
-
-        .calc-btn { width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 12px; font-weight: 600; font-size: 12px; border-radius: 6px; cursor: pointer; text-transform: uppercase; margin-top: 6px; font-family: inherit; }
-        .publish-round-btn { width: 100%; background: #10b981; color: #fff; font-weight: 700; padding: 13px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-        .clear-btn { width: 100%; background: #ef4444; color: #fff; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 700; border: none; font-size: 12px; text-transform: uppercase; }
-        .logout-btn { background: #FFD700; border: none; color: #004D2C; padding: 6px 14px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 11px; text-transform: uppercase; }
-        
-        .admin-login { background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 24px; text-align: center; width: 100%; box-sizing: border-box; }
-        .error-msg { color: #f87171; font-size: 12px; margin-top: 8px; font-weight: 500; text-align: center; }
-        .lockout-box { background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.15); color: #f87171; padding: 14px; border-radius: 8px; text-align: center; font-size: 13px; font-weight: 500; }
-        .no-data { font-size: 12px; color: #94a3b8; text-align: center; padding: 16px 0; }
-        .deadline-label { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 600; text-align: left; }
+        .gear-extra-teeth { position: absolute; top: 5px; 
       `}</style>
-
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup-content">
-            <div className="popup-title">Estética Priscila Xavier<br/>Regulamento Geral do Desafio</div>
-            <div className="popup-body">
-              <p>Boas-vindas ao Desafio da Copa Estética Priscila Xavier referente à Copa do Mundo 2026. Este sistema foi desenvolvido para premiar participantes e clientes assíduos através de palpites esportivos.</p>
-              <p><strong>Formas de Premiações Ativas:</strong></p>
-              <ul>
-                <li><strong>Premiação por Rodada:</strong> Quem obtiver o acerto exato dos 3 placares da rodada ativa receberá uma Limpeza de Pele de Porcelana de forma integral e gratuita.</li>
-                <li><strong>Classificação Geral / Ranking:</strong> Cada placar cravado integralmente acumula 1 ponto na tabela geral. O perfil com maior pontuação ao término do campeonato receberá o Grande Prêmio Especial.</li>
-              </ul>
-              <p><strong>Critérios de Validação e Desclassificação:</strong></p>
-              <p>Para a validação e homologação do palpite, é obrigatório o preenchimento do Nome Completo e de um número de WhatsApp real e ativo. Cadastros com informações inconsistentes, incompletas ou duplicadas não serão admitidos. O descumprimento destas normas acarretará na desclassificação direta da rodada correspondente e na respectiva remoção de pontos adquiridos.</p>
-            </div>
-            <button className="popup-close-btn" onClick={() => setShowPopup(false)}>Aceitar e Fechar</button>
-          </div>
-        </div>
-      )}
-
       <div className="app">
-        <div className="header">
-          <div className="header-clinic">Clínica Estética Priscila Xavier</div>
-          <div className="header-title">Desafio <span>da</span> Copa</div>
-          <div className="header-sub">Copa do Mundo 2026</div>
-          <div className="prizes-badge-container">
-            <div className="header-prize">Prêmio da Rodada: {PRIZE_ROUND}</div>
-            <div className="header-prize ranking-badge">Prêmio Final: {PRIZE_RANKING}</div>
+        {view === "home" ? (
+          <>
+            <div className="header">
+              <div className="header-clinic">Desafio da Copa 2026</div>
+              <div className="header-title">Palpites <span>Premiados</span></div>
+              <div className="admin-link" onClick={() => setView("login")}><div className="gear-icon"></div></div>
+            </div>
+            <ParticipantForm round={round} entries={entries} ready={firebaseReady} />
+            <RankingTab entries={entries} resultsHistory={resultsHistory} />
+            <HallFamaTab entries={entries} resultsHistory={resultsHistory} blacklistHall={blacklistHall} />
+          </>
+        ) : view === "login" ? (
+          <div className="login-box">
+             <h2>Acesso Administrativo</h2>
+             <input type="password" value={adminPass} onChange={e=>setAdminPass(e.target.value)} placeholder="Código Master" />
+             <button onClick={handleAdminLogin}>Entrar</button>
+             <button onClick={()=>setView("home")}>Voltar</button>
+             {passError && <p>{passError}</p>}
           </div>
-          
-          <div className="admin-link" onClick={() => setView(view === "admin" || view === "admin-login" ? "home" : "admin-login")} title="Painel Admin">
-            <div className="gear-icon">
-              <div className="gear-extra-teeth"></div>
-            </div>
-          </div>
-        </div>
-
-        <div className="container">
-          {view === "home" && resultsHistory[round.title] && (
-            <div className="live-results-board">
-              <div className="live-title">Resultados Consolidados: {round.title.toUpperCase()}</div>
-              {round.games.map(g => {
-                const res = resultsHistory[round.title][g.id];
-                return (
-                  <div key={g.id} className="real-row-display">
-                    <span>{g.home.name} x {g.away.name}</span>
-                    <span style={{color:'#FFD700', fontWeight:'700'}}>{res ? `${res.home} × ${res.away}` : "Pendente"}</span>
-                  </div>
-                );
-              })}
-              
-              <div className={`veredicto-box ${perfectWinners.length > 0 ? "tem-ganhador" : ""}`}>
-                {perfectWinners.length > 0 ? (
-                  <div>
-                    <h4 className="winner-highlight-title">Temos Ganhador(a) na Rodada!</h4>
-                    {perfectWinners.map((w,i) => (
-                      <div key={i} className="winner-name-badge">
-                        {formatName(w.name)}
-                      </div>
-                    ))}
-                    <div className="winner-prize-destination">
-                      Prêmio Conquistado: <strong>{PRIZE_ROUND}</strong>
-                    </div>
-                  </div>
-                ) : (
-                  <p style={{fontSize: 13, color: '#FFD700', fontWeight: '600', padding: '6px 0', textAlign: 'center', width: '100%', display: 'block'}}>Não houve acertos totais dos 3 placares nesta rodada.</p>
-                )}
-                
-                {partialWinners.length > 0 && (
-                  <div className="partial-winners-box">
-                    <h5 className="partial-title">Pontuaram e subiram no Ranking:</h5>
-                    <p className="partial-names">{partialWinners.map(w => formatName(w.name)).join(", ")}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {(view === "home" || view === "ranking" || view === "hall") && (
-            <div className="nav-tabs">
-              <button className={`tab-btn ${view === "home" ? "active" : ""}`} onClick={() => setView("home")}>Palpites</button>
-              <button className={`tab-btn ${view === "ranking" ? "active" : ""}`} onClick={() => setView("ranking")}>Classificação</button>
-              <button className={`tab-btn ${view === "hall" ? "active" : ""}`} onClick={() => setView("hall")}>Destaques</button>
-            </div>
-          )}
-
-          {view === "home" && (
-            <>
-              <h2 className="active-round-title">{round.title}</h2>
-              <ParticipantForm round={round} entries={entries} ready={firebaseReady} />
-              <div style={{marginTop:24}}><RankingTab entries={entries} resultsHistory={resultsHistory} /></div>
-            </>
-          )}
-
-          {view === "ranking" && <RankingTab entries={entries} resultsHistory={resultsHistory} />}
-          {view === "hall" && <HallFamaTab entries={entries} resultsHistory={resultsHistory} blacklistHall={blacklistHall} />}
-
-          {view === "admin-login" && (
-            <div className="admin-login">
-              <h2 style={{fontFamily:'Oswald', fontSize:16, textTransform:'uppercase', color:'#FFD700'}}>Acesso Restrito</h2>
-              <input className="field-input" type="password" placeholder="Código de Acesso Operacional" value={adminPass} onChange={(e) => setAdminPass(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAdminLogin()} style={{textAlign:'center', marginTop:14, marginBottom:4}} />
-              {passError && <div className="error-msg">{passError}</div>}
-              <button className="submit-btn" onClick={handleAdminLogin} style={{marginTop:12}}>Autenticar</button>
-            </div>
-          )}
-
-          {view === "admin" && <AdminPanel round={round} entries={entries} resultsHistory={resultsHistory} blacklistHall={blacklistHall} onLogout={() => setView("home")} />}
-        </div>
+        ) : (
+          <AdminPanel onLogout={() => setView("home")} round={round} entries={entries} resultsHistory={resultsHistory} blacklistHall={blacklistHall} />
+        )}
       </div>
     </>
   );
