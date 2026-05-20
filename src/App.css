@@ -1,38 +1,61 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  font-family: 'Inter', sans-serif; 
+  background: #004D2C; 
+  color: #f1f5f9; 
+  min-height: 100vh; 
+  display: flex; 
+  justify-content: center; 
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app { 
+  width: 100%; 
+  max-width: 480px; 
+  min-height: 100vh; 
+  background: #004D2C; 
+  padding-bottom: 40px; 
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); 
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.header { 
+  background: linear-gradient(180deg, #005933 0%, #004D2C 100%);
+  border-bottom: 3px solid #FFD700; 
+  padding: 32px 24px 24px; 
+  text-align: center; 
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.header-clinic { font-size: 11px; letter-spacing: 0.2em; color: #FFD700; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
+
+.header-title { font-family: 'Oswald', sans-serif; font-size: 36px; text-transform: uppercase; line-height: 1.1; color: #ffffff; }
+
+.header-title span { color: #FFD700; }
+
+.game-card { background: #ffffff; color: #333; padding: 15px; margin: 20px 15px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+.matchup { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+.flag-img { width: 50px; height: 35px; border-radius: 4px; }
+
+.score-input-wrap { display: flex; align-items: center; gap: 8px; }
+
+.score-btn { background: #004D2C; color: white; border: none; width: 30px; height: 30px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+.submit-btn { 
+  width: 90%; 
+  margin: 20px 5%; 
+  padding: 15px; 
+  background: #FFD700; 
+  border: none; 
+  border-radius: 8px; 
+  font-weight: bold; 
+  font-size: 16px; 
+  cursor: pointer; 
+  text-transform: uppercase;
 }
 
-.App-link {
-  color: #61dafb;
-}
+.field-input { width: 90%; margin: 10px 5%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+.error-msg { color: #ff6b6b; text-align: center; font-size: 14px; margin: 10px; }
